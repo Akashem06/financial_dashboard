@@ -1,0 +1,81 @@
+---
+source: crates/importers/tests/csv_generic.rs
+expression: txns
+---
+[
+    NewTransaction {
+        posted_date: "2026-11-02",
+        amount_minor: 250000,
+        currency: CAD,
+        description_raw: "OPENING PAYROLL DEPOSIT",
+        fingerprint: "",
+        meta: TxnMeta {
+            merchant: None,
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: None,
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2026-11-03",
+        amount_minor: -450,
+        currency: CAD,
+        description_raw: "CORNER CAFE",
+        fingerprint: "",
+        meta: TxnMeta {
+            merchant: None,
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: None,
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2026-11-03",
+        amount_minor: -450,
+        currency: CAD,
+        description_raw: "CORNER CAFE",
+        fingerprint: "",
+        meta: TxnMeta {
+            merchant: None,
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: None,
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2026-11-05",
+        amount_minor: -3300,
+        currency: CAD,
+        description_raw: "GROCER, MAIN ST",
+        fingerprint: "",
+        meta: TxnMeta {
+            merchant: None,
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: None,
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2026-11-08",
+        amount_minor: -500,
+        currency: CAD,
+        description_raw: "TRANSIT PASS",
+        fingerprint: "",
+        meta: TxnMeta {
+            merchant: None,
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: None,
+            external_id: None,
+        },
+    },
+]

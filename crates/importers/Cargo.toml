@@ -1,0 +1,19 @@
+[package]
+name = "importers"
+version = "0.1.0"
+edition = "2021"
+
+[dev-dependencies]
+insta = { workspace = true }
+rusqlite = { workspace = true }
+
+[dependencies]
+fin_core = { path = "../core" }
+rusqlite = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+csv = { workspace = true }
+chrono = { workspace = true }
+ureq = { workspace = true }

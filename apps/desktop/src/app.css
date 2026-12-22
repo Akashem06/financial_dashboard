@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Light theme ───────────────────────────────────────────────────────────── */
+:root, [data-theme="light"] {
+  --bg:          #f0ebe1;
+  --surface:     #fdfcf8;
+  --surface-2:   #f6f2ea;
+  --border:      #e4ddd1;
+  --border-2:    #ece6db;
+
+  --text-1:      #17140e;
+  --text-2:      #4e493f;
+  --text-3:      #9c9288;
+
+  --accent:      #c96b08;
+  --accent-h:    #a85506;
+  --accent-bg:   #fef0d4;
+
+  --pos:         #166534;
+  --pos-bg:      #dcfce7;
+  --neg:         #b91c1c;
+  --neg-bg:      #fee2e2;
+
+  --sidebar:     #141218;
+  --sidebar-2:   #1d1b23;
+  --sidebar-active: #252330;
+  --sidebar-t:   #edeae3;
+  --sidebar-m:   #625d6b;
+
+  --r:           11px;
+  --r-sm:        6px;
+  --shadow:      0 1px 2px rgba(0,0,0,.06), 0 2px 6px rgba(0,0,0,.05);
+  --shadow-md:   0 4px 18px rgba(0,0,0,.09);
+  --shadow-lg:   0 8px 32px rgba(0,0,0,.13);
+}
+
+/* ── Dark theme ────────────────────────────────────────────────────────────── */
+[data-theme="dark"] {
+  --bg:          #0c0b10;
+  --surface:     #121118;
+  --surface-2:   #17161e;
+  --border:      #222030;
+  --border-2:    #1c1b27;
+
+  --text-1:      #eae6df;
+  --text-2:      #a09890;
+  --text-3:      #625e58;
+
+  --accent:      #e07c14;
+  --accent-h:    #c96b08;
+  --accent-bg:   #251808;
+
+  --pos:         #4ade80;
+  --pos-bg:      #0b2017;
+  --neg:         #f87171;
+  --neg-bg:      #280d0d;
+
+  --sidebar:     #08070c;
+  --sidebar-2:   #100f16;
+  --sidebar-active: #181622;
+  --sidebar-t:   #eae6df;
+  --sidebar-m:   #8a8398;
+
+  --shadow:      0 1px 2px rgba(0,0,0,.4), 0 2px 6px rgba(0,0,0,.3);
+  --shadow-md:   0 4px 18px rgba(0,0,0,.5);
+  --shadow-lg:   0 8px 32px rgba(0,0,0,.65);
+}
+
+/* ── Theme transition — backgrounds and borders, not text (avoids sluggishness) */
+html, body,
+.sidebar, .nav-link, .card, .stat-card, .shell {
+  transition: background-color 0.2s ease, border-color 0.18s ease;
+}
+/* SVG elements must not transition — causes chart flicker */
+svg *, line, polyline, rect, circle, path, text { transition: none !important; }
+
+/* ── Base ──────────────────────────────────────────────────────────────────── */
+html, body { height: 100%; background: var(--bg); color: var(--text-1); }
+
+body {
+  font-family: 'Figtree', 'Segoe UI', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font-family: inherit; }
+
+/* ── Mono helper — apply to all dollar amounts and data figures ────────────── */
+.mono {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}

@@ -1,0 +1,18 @@
+[package]
+name = "cli"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "fin"
+path = "src/main.rs"
+
+[dependencies]
+fin_core = { path = "../core" }
+importers = { path = "../importers" }
+clap = { workspace = true }
+anyhow = { workspace = true }
+rusqlite = { workspace = true }
+chrono = { workspace = true }
+serde_json = { workspace = true }
+ureq = { workspace = true }

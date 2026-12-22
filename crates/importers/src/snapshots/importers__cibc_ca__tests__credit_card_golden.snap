@@ -1,0 +1,342 @@
+---
+source: crates/importers/src/cibc_ca.rs
+expression: txns
+---
+[
+    NewTransaction {
+        posted_date: "2025-06-28",
+        amount_minor: 9000,
+        currency: CAD,
+        description_raw: "Amazon.ca Prime Member amazon.ca/pri, BC",
+        fingerprint: "amazon.ca prime member amazon.ca/pri, bc",
+        meta: TxnMeta {
+            merchant: Some(
+                "Amazon.ca Prime Member",
+            ),
+            merchant_city: Some(
+                "amazon.ca/pri",
+            ),
+            merchant_country: None,
+            source_category: None,
+            source_type: None,
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-27",
+        amount_minor: -9000,
+        currency: CAD,
+        description_raw: "Amazon.ca Prime Member amazon.ca/pri, BC",
+        fingerprint: "amazon.ca prime member amazon.ca/pri, bc",
+        meta: TxnMeta {
+            merchant: Some(
+                "Amazon.ca Prime Member",
+            ),
+            merchant_city: Some(
+                "amazon.ca/pri",
+            ),
+            merchant_country: None,
+            source_category: None,
+            source_type: None,
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-25",
+        amount_minor: 50000,
+        currency: CAD,
+        description_raw: "PAYMENT THANK YOU/PAIEMEN T MERCI",
+        fingerprint: "payment thank you/paiemen t merci",
+        meta: TxnMeta {
+            merchant: Some(
+                "PAYMENT THANK YOU/PAIEMEN T MERCI",
+            ),
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: Some(
+                "PAYMENT",
+            ),
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-24",
+        amount_minor: -500,
+        currency: CAD,
+        description_raw: "TIM HORTONS #0001#QTH TORONTO, ON",
+        fingerprint: "tim hortons #0001#qth toronto, on",
+        meta: TxnMeta {
+            merchant: Some(
+                "TIM HORTONS #0001#QTH",
+            ),
+            merchant_city: Some(
+                "TORONTO",
+            ),
+            merchant_country: None,
+            source_category: None,
+            source_type: None,
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-24",
+        amount_minor: -825,
+        currency: CAD,
+        description_raw: "TIM HORTONS #0002 HALIFAX, NS",
+        fingerprint: "tim hortons #0002 halifax, ns",
+        meta: TxnMeta {
+            merchant: Some(
+                "TIM HORTONS #0002",
+            ),
+            merchant_city: Some(
+                "HALIFAX",
+            ),
+            merchant_country: None,
+            source_category: None,
+            source_type: None,
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-23",
+        amount_minor: -1100,
+        currency: CAD,
+        description_raw: "PAPER LANTERN BOOKS VANCOUVER, BC",
+        fingerprint: "paper lantern books vancouver, bc",
+        meta: TxnMeta {
+            merchant: Some(
+                "PAPER LANTERN BOOKS",
+            ),
+            merchant_city: Some(
+                "VANCOUVER",
+            ),
+            merchant_country: None,
+            source_category: None,
+            source_type: None,
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-20",
+        amount_minor: -4500,
+        currency: CAD,
+        description_raw: "SHOWPASS* EXAMPLEFES-ZE TORONTO, ON",
+        fingerprint: "showpass* examplefes-ze toronto, on",
+        meta: TxnMeta {
+            merchant: Some(
+                "SHOWPASS* EXAMPLEFES-ZE",
+            ),
+            merchant_city: Some(
+                "TORONTO",
+            ),
+            merchant_country: None,
+            source_category: None,
+            source_type: None,
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-19",
+        amount_minor: -2200,
+        currency: CAD,
+        description_raw: "AMZN Mktp CA*AB12CD345 800-555-0100, ON",
+        fingerprint: "amzn mktp ca*ab12cd345 800-555-0100, on",
+        meta: TxnMeta {
+            merchant: Some(
+                "AMZN Mktp CA*AB12CD345",
+            ),
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: None,
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-18",
+        amount_minor: -1600,
+        currency: CAD,
+        description_raw: "POPEYES #00003 800-555-0101, ON",
+        fingerprint: "popeyes #00003 800-555-0101, on",
+        meta: TxnMeta {
+            merchant: Some(
+                "POPEYES #00003",
+            ),
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: None,
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-17",
+        amount_minor: -3100,
+        currency: CAD,
+        description_raw: "WAL-MART SUPERCENTER#0004 VANCOUVER, BC",
+        fingerprint: "wal-mart supercenter#0004 vancouver, bc",
+        meta: TxnMeta {
+            merchant: Some(
+                "WAL-MART SUPERCENTER#0004",
+            ),
+            merchant_city: Some(
+                "VANCOUVER",
+            ),
+            merchant_country: None,
+            source_category: None,
+            source_type: None,
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-16",
+        amount_minor: -25000,
+        currency: CAD,
+        description_raw: "WESTJET 0000000000001 VANCOUVER, BC",
+        fingerprint: "westjet 0000000000001 vancouver, bc",
+        meta: TxnMeta {
+            merchant: Some(
+                "WESTJET 0000000000001",
+            ),
+            merchant_city: Some(
+                "VANCOUVER",
+            ),
+            merchant_country: None,
+            source_category: None,
+            source_type: None,
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-13",
+        amount_minor: -1000,
+        currency: CAD,
+        description_raw: "PRESTO FARE/AAAA000001 TORONTO, ON",
+        fingerprint: "presto fare/aaaa000001 toronto, on",
+        meta: TxnMeta {
+            merchant: Some(
+                "PRESTO FARE/AAAA000001",
+            ),
+            merchant_city: Some(
+                "TORONTO",
+            ),
+            merchant_country: None,
+            source_category: None,
+            source_type: None,
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-12",
+        amount_minor: -4200,
+        currency: CAD,
+        description_raw: "SOBEYS #0005 HALIFAX, NS",
+        fingerprint: "sobeys #0005 halifax, ns",
+        meta: TxnMeta {
+            merchant: Some(
+                "SOBEYS #0005",
+            ),
+            merchant_city: Some(
+                "HALIFAX",
+            ),
+            merchant_country: None,
+            source_category: None,
+            source_type: None,
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-11",
+        amount_minor: -14000,
+        currency: CAD,
+        description_raw: "EXAMPLEAIR ABC123 CHICAGO, IL 100.00 USD @ 1.400000",
+        fingerprint: "exampleair abc123 chicago, il 100.00 usd @ 1.400000",
+        meta: TxnMeta {
+            merchant: Some(
+                "EXAMPLEAIR ABC123",
+            ),
+            merchant_city: Some(
+                "CHICAGO",
+            ),
+            merchant_country: None,
+            source_category: None,
+            source_type: None,
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-10",
+        amount_minor: -16000,
+        currency: CAD,
+        description_raw: "EXAMPLE SEGUROS S A MADRID 100.00 EUR @ 1.600000",
+        fingerprint: "example seguros s a madrid 100.00 eur @ 1.600000",
+        meta: TxnMeta {
+            merchant: Some(
+                "EXAMPLE SEGUROS S A MADRID",
+            ),
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: None,
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-09",
+        amount_minor: -50,
+        currency: CAD,
+        description_raw: "PURCHASE INTEREST",
+        fingerprint: "purchase interest",
+        meta: TxnMeta {
+            merchant: Some(
+                "PURCHASE INTEREST",
+            ),
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: Some(
+                "INTEREST",
+            ),
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-06",
+        amount_minor: -1400,
+        currency: CAD,
+        description_raw: "TACO BELL 000006 CHICAGO, IL 10.00 USD @ 1.400000",
+        fingerprint: "taco bell 000006 chicago, il 10.00 usd @ 1.400000",
+        meta: TxnMeta {
+            merchant: Some(
+                "TACO BELL 000006",
+            ),
+            merchant_city: Some(
+                "CHICAGO",
+            ),
+            merchant_country: None,
+            source_category: None,
+            source_type: None,
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-05",
+        amount_minor: -3500,
+        currency: CAD,
+        description_raw: "OLD MILL KITCHEN & COCKTAILS TORONTO, ON",
+        fingerprint: "old mill kitchen & cocktails toronto, on",
+        meta: TxnMeta {
+            merchant: Some(
+                "OLD MILL KITCHEN & COCKTAILS",
+            ),
+            merchant_city: Some(
+                "TORONTO",
+            ),
+            merchant_country: None,
+            source_category: None,
+            source_type: None,
+            external_id: None,
+        },
+    },
+]

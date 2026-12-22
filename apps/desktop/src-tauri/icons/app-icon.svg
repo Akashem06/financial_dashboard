@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Background -->
+  <rect width="512" height="512" rx="96" fill="#131218"/>
+
+  <!-- Rising bar chart in amber -->
+  <rect x="80"  y="300" width="90" height="152" rx="14" fill="#e07c14"/>
+  <rect x="211" y="210" width="90" height="242" rx="14" fill="#e07c14" opacity="0.85"/>
+  <rect x="342" y="110" width="90" height="342" rx="14" fill="#e07c14" opacity="0.7"/>
+
+  <!-- Trend line over the bars -->
+  <polyline
+    points="125,268 256,178 387,98"
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="18"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    opacity="0.9"
+  />
+
+  <!-- Dot at top of trend line -->
+  <circle cx="387" cy="98" r="20" fill="#ffffff" opacity="0.9"/>
+</svg>

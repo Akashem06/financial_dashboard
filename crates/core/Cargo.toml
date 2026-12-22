@@ -1,0 +1,19 @@
+[package]
+name = "fin_core"
+version = "0.1.0"
+edition = "2021"
+
+[dev-dependencies]
+proptest = { workspace = true }
+
+[dependencies]
+rusqlite = { workspace = true }
+regex = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+ureq = { workspace = true }
+keyring = { workspace = true }

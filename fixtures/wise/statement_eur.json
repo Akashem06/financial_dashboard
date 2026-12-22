@@ -1,0 +1,154 @@
+{
+  "accountHolder": {
+    "type": "PERSONAL",
+    "profileId": 10000001,
+    "address": { "addressFirstLine": "1 Example St", "city": "Calgary", "postCode": "T0T 0T0", "stateCode": "AB", "countryName": "Canada" },
+    "firstName": "Test",
+    "lastName": "User"
+  },
+  "issuer": { "name": "Wise Payments Canada Inc.", "city": "Ottawa", "countryCode": "can", "country": "Canada" },
+  "startOfStatementBalance": { "value": 0.0, "currency": "EUR", "zero": true },
+  "endOfStatementBalance": { "value": 571.79, "currency": "EUR", "zero": false },
+  "query": { "intervalStart": "2026-10-01T00:00:00Z", "intervalEnd": "2026-10-31T23:59:59Z", "type": "FLAT", "currency": "EUR", "profileId": 10000001, "timezone": "Z" },
+  "transactions": [
+    {
+      "type": "CREDIT",
+      "date": "2026-10-01T09:00:00.000000Z",
+      "amount": { "value": 636.42, "currency": "EUR", "zero": false },
+      "totalFees": { "value": 0.0, "currency": "EUR", "zero": true },
+      "details": {
+        "type": "CONVERSION",
+        "description": "Converted 1,000.00 CAD to 636.42 EUR",
+        "sourceAmount": { "value": 1000.0, "currency": "CAD", "zero": false },
+        "targetAmount": { "value": 636.42, "currency": "EUR", "zero": false },
+        "rate": 0.63642
+      },
+      "exchangeDetails": null,
+      "runningBalance": { "value": 636.42, "currency": "EUR", "zero": false },
+      "referenceNumber": "BALANCE-1000000001"
+    },
+    {
+      "type": "DEBIT",
+      "date": "2026-10-02T18:21:04.120000Z",
+      "amount": { "value": -12.40, "currency": "EUR", "zero": false },
+      "totalFees": { "value": 0.0, "currency": "EUR", "zero": true },
+      "details": {
+        "type": "CARD",
+        "description": "Card transaction of 12.40 EUR issued by Mercado Norte MADRID",
+        "amount": { "value": 12.40, "currency": "EUR", "zero": false },
+        "category": "Grocery Stores, Supermarkets",
+        "merchant": { "name": "Mercado Norte", "firstLine": null, "postCode": null, "city": "MADRID", "state": null, "country": "ES", "category": "Grocery Stores, Supermarkets" },
+        "cardLastFourDigits": "0000",
+        "cardHolderFullName": "Test User"
+      },
+      "exchangeDetails": null,
+      "runningBalance": { "value": 624.02, "currency": "EUR", "zero": false },
+      "referenceNumber": "CARD-2000000001"
+    },
+    {
+      "type": "DEBIT",
+      "date": "2026-10-03T13:05:44.500000Z",
+      "amount": { "value": -9.50, "currency": "EUR", "zero": false },
+      "totalFees": { "value": 0.0, "currency": "EUR", "zero": true },
+      "details": {
+        "type": "CARD",
+        "description": "Card transaction of 9.50 EUR issued by Taqueria Sol MADRID",
+        "amount": { "value": 9.50, "currency": "EUR", "zero": false },
+        "category": "Fast Food Restaurants",
+        "merchant": { "name": "Taqueria Sol", "firstLine": null, "postCode": null, "city": "MADRID", "state": null, "country": "ES", "category": "Fast Food Restaurants" },
+        "cardLastFourDigits": "0000",
+        "cardHolderFullName": "Test User"
+      },
+      "exchangeDetails": null,
+      "runningBalance": { "value": 614.52, "currency": "EUR", "zero": false },
+      "referenceNumber": "CARD-2000000002"
+    },
+    {
+      "type": "DEBIT",
+      "date": "2026-10-05T07:40:10.000000Z",
+      "amount": { "value": -2.55, "currency": "EUR", "zero": false },
+      "totalFees": { "value": 0.0, "currency": "EUR", "zero": true },
+      "details": {
+        "type": "CARD",
+        "description": "Card transaction of 2.55 EUR issued by Metro Ciudad MADRID",
+        "amount": { "value": 2.55, "currency": "EUR", "zero": false },
+        "category": "Transportation Suburban and Loca",
+        "merchant": { "name": "Metro Ciudad", "firstLine": null, "postCode": null, "city": "MADRID", "state": null, "country": "ES", "category": "Transportation Suburban and Loca" },
+        "cardLastFourDigits": "0000",
+        "cardHolderFullName": "Test User"
+      },
+      "exchangeDetails": null,
+      "runningBalance": { "value": 611.97, "currency": "EUR", "zero": false },
+      "referenceNumber": "CARD-2000000003"
+    },
+    {
+      "type": "CREDIT",
+      "date": "2026-10-07T10:00:00.000000Z",
+      "amount": { "value": 2.55, "currency": "EUR", "zero": false },
+      "totalFees": { "value": 0.0, "currency": "EUR", "zero": true },
+      "details": {
+        "type": "CARD",
+        "description": "Card transaction of 2.55 EUR issued by Metro Ciudad MADRID",
+        "amount": { "value": 2.55, "currency": "EUR", "zero": false },
+        "category": "Transportation Suburban and Loca",
+        "merchant": { "name": "Metro Ciudad", "firstLine": null, "postCode": null, "city": "MADRID", "state": null, "country": "ES", "category": "Transportation Suburban and Loca" },
+        "cardLastFourDigits": "0000",
+        "cardHolderFullName": "Test User"
+      },
+      "exchangeDetails": null,
+      "runningBalance": { "value": 614.52, "currency": "EUR", "zero": false },
+      "referenceNumber": "CARD-2000000003"
+    },
+    {
+      "type": "DEBIT",
+      "date": "2026-10-09T20:15:00.000000Z",
+      "amount": { "value": -7.00, "currency": "EUR", "zero": false },
+      "totalFees": { "value": 0.0, "currency": "EUR", "zero": true },
+      "details": {
+        "type": "CARD",
+        "description": "Card transaction of 7.00 EUR issued by Bazar Plaza MADRID",
+        "amount": { "value": 7.00, "currency": "EUR", "zero": false },
+        "category": "Unclassified Merchant",
+        "merchant": { "name": "Bazar Plaza", "firstLine": null, "postCode": null, "city": "MADRID", "state": null, "country": "ES", "category": "Unclassified Merchant" },
+        "cardLastFourDigits": "0000",
+        "cardHolderFullName": "Test User"
+      },
+      "exchangeDetails": null,
+      "runningBalance": { "value": 607.52, "currency": "EUR", "zero": false },
+      "referenceNumber": "CARD-2000000004"
+    },
+    {
+      "type": "DEBIT",
+      "date": "2026-10-12T08:00:00.000000Z",
+      "amount": { "value": -29.99, "currency": "EUR", "zero": false },
+      "totalFees": { "value": 0.0, "currency": "EUR", "zero": true },
+      "details": {
+        "type": "DIRECT_DEBIT",
+        "description": "Paid to Gym Example S.L.",
+        "originator": "Gym Example S.L.",
+        "paymentReference": "01-10-2026 / 31-10-2026"
+      },
+      "exchangeDetails": null,
+      "runningBalance": { "value": 577.53, "currency": "EUR", "zero": false },
+      "referenceNumber": "DIRECT_DEBIT-3000000001"
+    },
+    {
+      "type": "DEBIT",
+      "date": "2026-10-20T16:30:00.000000Z",
+      "amount": { "value": -5.74, "currency": "EUR", "zero": false },
+      "totalFees": { "value": 0.0, "currency": "EUR", "zero": true },
+      "details": {
+        "type": "CARD",
+        "description": "Card transaction of 5.74 EUR issued by Bazar Plaza MADRID",
+        "amount": { "value": 5.74, "currency": "EUR", "zero": false },
+        "category": "Unclassified Merchant",
+        "merchant": { "name": "Bazar Plaza", "firstLine": null, "postCode": null, "city": "MADRID", "state": null, "country": "ES", "category": "Unclassified Merchant" },
+        "cardLastFourDigits": "0000",
+        "cardHolderFullName": "Test User"
+      },
+      "exchangeDetails": null,
+      "runningBalance": { "value": 571.79, "currency": "EUR", "zero": false },
+      "referenceNumber": "CARD-2000000005"
+    }
+  ]
+}

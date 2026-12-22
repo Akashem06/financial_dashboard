@@ -1,0 +1,208 @@
+---
+source: crates/importers/src/wise.rs
+expression: txns
+---
+[
+    NewTransaction {
+        posted_date: "2026-10-01",
+        amount_minor: 63642,
+        currency: EUR,
+        description_raw: "Converted 1,000.00 CAD to 636.42 EUR",
+        fingerprint: "",
+        meta: TxnMeta {
+            merchant: None,
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: Some(
+                "CONVERSION",
+            ),
+            external_id: Some(
+                "BALANCE-1000000001",
+            ),
+        },
+    },
+    NewTransaction {
+        posted_date: "2026-10-02",
+        amount_minor: -1240,
+        currency: EUR,
+        description_raw: "Card transaction of 12.40 EUR issued by Mercado Norte MADRID",
+        fingerprint: "",
+        meta: TxnMeta {
+            merchant: Some(
+                "Mercado Norte",
+            ),
+            merchant_city: Some(
+                "MADRID",
+            ),
+            merchant_country: Some(
+                "ES",
+            ),
+            source_category: Some(
+                "Grocery Stores, Supermarkets",
+            ),
+            source_type: Some(
+                "CARD",
+            ),
+            external_id: Some(
+                "CARD-2000000001",
+            ),
+        },
+    },
+    NewTransaction {
+        posted_date: "2026-10-03",
+        amount_minor: -950,
+        currency: EUR,
+        description_raw: "Card transaction of 9.50 EUR issued by Taqueria Sol MADRID",
+        fingerprint: "",
+        meta: TxnMeta {
+            merchant: Some(
+                "Taqueria Sol",
+            ),
+            merchant_city: Some(
+                "MADRID",
+            ),
+            merchant_country: Some(
+                "ES",
+            ),
+            source_category: Some(
+                "Fast Food Restaurants",
+            ),
+            source_type: Some(
+                "CARD",
+            ),
+            external_id: Some(
+                "CARD-2000000002",
+            ),
+        },
+    },
+    NewTransaction {
+        posted_date: "2026-10-05",
+        amount_minor: -255,
+        currency: EUR,
+        description_raw: "Card transaction of 2.55 EUR issued by Metro Ciudad MADRID",
+        fingerprint: "",
+        meta: TxnMeta {
+            merchant: Some(
+                "Metro Ciudad",
+            ),
+            merchant_city: Some(
+                "MADRID",
+            ),
+            merchant_country: Some(
+                "ES",
+            ),
+            source_category: Some(
+                "Transportation Suburban and Loca",
+            ),
+            source_type: Some(
+                "CARD",
+            ),
+            external_id: Some(
+                "CARD-2000000003",
+            ),
+        },
+    },
+    NewTransaction {
+        posted_date: "2026-10-07",
+        amount_minor: 255,
+        currency: EUR,
+        description_raw: "Card transaction of 2.55 EUR issued by Metro Ciudad MADRID",
+        fingerprint: "",
+        meta: TxnMeta {
+            merchant: Some(
+                "Metro Ciudad",
+            ),
+            merchant_city: Some(
+                "MADRID",
+            ),
+            merchant_country: Some(
+                "ES",
+            ),
+            source_category: Some(
+                "Transportation Suburban and Loca",
+            ),
+            source_type: Some(
+                "CARD",
+            ),
+            external_id: Some(
+                "CARD-2000000003",
+            ),
+        },
+    },
+    NewTransaction {
+        posted_date: "2026-10-09",
+        amount_minor: -700,
+        currency: EUR,
+        description_raw: "Card transaction of 7.00 EUR issued by Bazar Plaza MADRID",
+        fingerprint: "",
+        meta: TxnMeta {
+            merchant: Some(
+                "Bazar Plaza",
+            ),
+            merchant_city: Some(
+                "MADRID",
+            ),
+            merchant_country: Some(
+                "ES",
+            ),
+            source_category: Some(
+                "Unclassified Merchant",
+            ),
+            source_type: Some(
+                "CARD",
+            ),
+            external_id: Some(
+                "CARD-2000000004",
+            ),
+        },
+    },
+    NewTransaction {
+        posted_date: "2026-10-12",
+        amount_minor: -2999,
+        currency: EUR,
+        description_raw: "Paid to Gym Example S.L.",
+        fingerprint: "",
+        meta: TxnMeta {
+            merchant: Some(
+                "Gym Example S.L.",
+            ),
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: Some(
+                "DIRECT_DEBIT",
+            ),
+            external_id: Some(
+                "DIRECT_DEBIT-3000000001",
+            ),
+        },
+    },
+    NewTransaction {
+        posted_date: "2026-10-20",
+        amount_minor: -574,
+        currency: EUR,
+        description_raw: "Card transaction of 5.74 EUR issued by Bazar Plaza MADRID",
+        fingerprint: "",
+        meta: TxnMeta {
+            merchant: Some(
+                "Bazar Plaza",
+            ),
+            merchant_city: Some(
+                "MADRID",
+            ),
+            merchant_country: Some(
+                "ES",
+            ),
+            source_category: Some(
+                "Unclassified Merchant",
+            ),
+            source_type: Some(
+                "CARD",
+            ),
+            external_id: Some(
+                "CARD-2000000005",
+            ),
+        },
+    },
+]

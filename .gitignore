@@ -1,0 +1,11 @@
+/target/
+data/
+*.db
+*.sqlite
+imports/
+.env
+PLAID.md
+node_modules/
+/apps/desktop/.svelte-kit/
+/apps/desktop/build/
+CLAUDE.local.md

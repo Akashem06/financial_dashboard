@@ -1,0 +1,348 @@
+---
+source: crates/importers/src/cibc_ca.rs
+expression: txns
+---
+[
+    NewTransaction {
+        posted_date: "2025-06-27",
+        amount_minor: 40000,
+        currency: CAD,
+        description_raw: "Electronic Funds Transfer DEPOSIT Example Brokerage Inc.",
+        fingerprint: "electronic funds transfer deposit example brokerage inc.",
+        meta: TxnMeta {
+            merchant: Some(
+                "Example Brokerage Inc.",
+            ),
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: Some(
+                "EFT",
+            ),
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-26",
+        amount_minor: -25000,
+        currency: CAD,
+        description_raw: "Internet Banking FULFILL REQUEST 100000000001 Wise Payments Ltd.",
+        fingerprint: "internet banking fulfill request 100000000001 wise payments ltd.",
+        meta: TxnMeta {
+            merchant: Some(
+                "Wise Payments Ltd.",
+            ),
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: Some(
+                "TRANSFER",
+            ),
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-25",
+        amount_minor: -300,
+        currency: CAD,
+        description_raw: "Point of Sale - Visa Debit VISA DEBIT RETAIL PURCHASE Craft Shop*Monthly 100000000002",
+        fingerprint: "point of sale - visa debit visa debit retail purchase craft shop*monthly 100000000002",
+        meta: TxnMeta {
+            merchant: Some(
+                "Craft Shop*Monthly",
+            ),
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: Some(
+                "POS",
+            ),
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-24",
+        amount_minor: -4000,
+        currency: CAD,
+        description_raw: "Internet Banking E-TRANSFER 100000000003 Alex Example",
+        fingerprint: "internet banking e-transfer 100000000003 alex example",
+        meta: TxnMeta {
+            merchant: Some(
+                "Alex Example",
+            ),
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: Some(
+                "E-TRANSFER",
+            ),
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-24",
+        amount_minor: -2550,
+        currency: CAD,
+        description_raw: "Internet Banking E-TRANSFER 100000000004 Sam Sample",
+        fingerprint: "internet banking e-transfer 100000000004 sam sample",
+        meta: TxnMeta {
+            merchant: Some(
+                "Sam Sample",
+            ),
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: Some(
+                "E-TRANSFER",
+            ),
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-24",
+        amount_minor: -30000,
+        currency: CAD,
+        description_raw: "Internet Banking E-TRANSFER 100000000005 Sam Sample",
+        fingerprint: "internet banking e-transfer 100000000005 sam sample",
+        meta: TxnMeta {
+            merchant: Some(
+                "Sam Sample",
+            ),
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: Some(
+                "E-TRANSFER",
+            ),
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-23",
+        amount_minor: 12000,
+        currency: CAD,
+        description_raw: "Internet Banking E-TRANSFER 100000000006 JORDAN TEST PERSON",
+        fingerprint: "internet banking e-transfer 100000000006 jordan test person",
+        meta: TxnMeta {
+            merchant: Some(
+                "JORDAN TEST PERSON",
+            ),
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: Some(
+                "E-TRANSFER",
+            ),
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-20",
+        amount_minor: 1000,
+        currency: CAD,
+        description_raw: "Branch Transaction SERVICE CHARGE DISCOUNT",
+        fingerprint: "branch transaction service charge discount",
+        meta: TxnMeta {
+            merchant: Some(
+                "DISCOUNT",
+            ),
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: Some(
+                "FEE",
+            ),
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-20",
+        amount_minor: -1000,
+        currency: CAD,
+        description_raw: "Branch Transaction SERVICE CHARGE CAPPED MONTHLY FEE$10.00 RECORD-KEEPING N/A",
+        fingerprint: "branch transaction service charge capped monthly fee$10.00 record-keeping n/a",
+        meta: TxnMeta {
+            merchant: Some(
+                "CAPPED MONTHLY FEE$10.00 RECORD-KEEPING N/A",
+            ),
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: Some(
+                "FEE",
+            ),
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-18",
+        amount_minor: -1200,
+        currency: CAD,
+        description_raw: "Point of Sale - Visa Debit INTL VISA DEB RETAIL PURCHASE Spotify P000001 100000000007 12.00 CAD @ 1.000000",
+        fingerprint: "point of sale - visa debit intl visa deb retail purchase spotify p000001 100000000007 12.00 cad @ 1.000000",
+        meta: TxnMeta {
+            merchant: Some(
+                "Spotify P000001",
+            ),
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: Some(
+                "POS",
+            ),
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-16",
+        amount_minor: 7500,
+        currency: CAD,
+        description_raw: "Electronic Funds Transfer DEPOSIT BENEFIT ESSENTIELS/ESSENTIALS",
+        fingerprint: "electronic funds transfer deposit benefit essentiels/essentials",
+        meta: TxnMeta {
+            merchant: Some(
+                "BENEFIT ESSENTIELS/ESSENTIALS",
+            ),
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: Some(
+                "EFT",
+            ),
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-13",
+        amount_minor: -50000,
+        currency: CAD,
+        description_raw: "Internet Banking INTERNET TRANSFER 100000000008 TO CARD 4500********0000",
+        fingerprint: "internet banking internet transfer 100000000008 to card 4500********0000",
+        meta: TxnMeta {
+            merchant: Some(
+                "TO CARD 4500********0000",
+            ),
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: Some(
+                "TRANSFER",
+            ),
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-12",
+        amount_minor: -100000,
+        currency: CAD,
+        description_raw: "Internet Banking INTERNET BILL PAY 100000000009 EXAMPLE UNIVERSITY",
+        fingerprint: "internet banking internet bill pay 100000000009 example university",
+        meta: TxnMeta {
+            merchant: Some(
+                "EXAMPLE UNIVERSITY",
+            ),
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: Some(
+                "BILL",
+            ),
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-11",
+        amount_minor: -1500,
+        currency: CAD,
+        description_raw: "Point of Sale - Interac RETAIL PURCHASE 100000000010 CORNER NOODLES",
+        fingerprint: "point of sale - interac retail purchase 100000000010 corner noodles",
+        meta: TxnMeta {
+            merchant: Some(
+                "CORNER NOODLES",
+            ),
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: Some(
+                "POS",
+            ),
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-10",
+        amount_minor: -350,
+        currency: CAD,
+        description_raw: "Point of Sale - Interac RETAIL PURCHASE 100000000011 PRES/AAAA000000",
+        fingerprint: "point of sale - interac retail purchase 100000000011 pres/aaaa000000",
+        meta: TxnMeta {
+            merchant: Some(
+                "PRES/AAAA000000",
+            ),
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: Some(
+                "POS",
+            ),
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-09",
+        amount_minor: 20000,
+        currency: CAD,
+        description_raw: "Electronic Funds Transfer DEPOSIT CANADA",
+        fingerprint: "electronic funds transfer deposit canada",
+        meta: TxnMeta {
+            merchant: Some(
+                "CANADA",
+            ),
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: Some(
+                "EFT",
+            ),
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-06",
+        amount_minor: -14000,
+        currency: CAD,
+        description_raw: "Internet Banking INTERNET CROSSBORDER TR 100000000012 100.00 USD @ 1.4000",
+        fingerprint: "internet banking internet crossborder tr 100000000012 100.00 usd @ 1.4000",
+        meta: TxnMeta {
+            merchant: Some(
+                "TR",
+            ),
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: Some(
+                "TRANSFER",
+            ),
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-05",
+        amount_minor: 6000,
+        currency: CAD,
+        description_raw: "Electronic Funds Transfer DEPOSIT TPS/GST",
+        fingerprint: "electronic funds transfer deposit tps/gst",
+        meta: TxnMeta {
+            merchant: Some(
+                "TPS/GST",
+            ),
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: Some(
+                "EFT",
+            ),
+            external_id: None,
+        },
+    },
+]

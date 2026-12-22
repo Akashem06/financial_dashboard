@@ -1,0 +1,295 @@
+---
+source: crates/importers/src/cibc_us.rs
+expression: txns
+---
+[
+    NewTransaction {
+        posted_date: "2025-06-27",
+        amount_minor: 10000,
+        currency: USD,
+        description_raw: "2025-06-27 ZELLE ALEX A EXAMPLE CIBC 00000 1 EXAMPLE ST",
+        fingerprint: "",
+        meta: TxnMeta {
+            merchant: Some(
+                "ALEX A EXAMPLE",
+            ),
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: Some(
+                "ZELLE",
+            ),
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-26",
+        amount_minor: -6000,
+        currency: USD,
+        description_raw: "CASH WITHDRAWAL TERMINAL ATM00001 EXAMPLE PLAZA LISBON 4000000000XXXXXX 06-26-25 12:02 PM",
+        fingerprint: "",
+        meta: TxnMeta {
+            merchant: Some(
+                "CASH WITHDRAWAL TERMINAL ATM00001 EXAMPLE PLAZA LISBON",
+            ),
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: Some(
+                "ATM",
+            ),
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-26",
+        amount_minor: 300,
+        currency: USD,
+        description_raw: "ATM SURCHRG REVERSAL",
+        fingerprint: "",
+        meta: TxnMeta {
+            merchant: Some(
+                "ATM SURCHRG REVERSAL",
+            ),
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: Some(
+                "ATM",
+            ),
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-26",
+        amount_minor: -300,
+        currency: USD,
+        description_raw: "SURCHARGE AMOUNT TERMINAL ATM00001 EXAMPLE PLAZA LISBON 4000000000XXXXXX 06-26-25 12:02 PM",
+        fingerprint: "",
+        meta: TxnMeta {
+            merchant: Some(
+                "SURCHARGE AMOUNT TERMINAL ATM00001 EXAMPLE PLAZA LISBON",
+            ),
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: None,
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-25",
+        amount_minor: -2000,
+        currency: USD,
+        description_raw: "MERCHANT PURCHASE TERMINAL 00000001 ANTHROPIC* CLAUDE SUB SAN FRANC CA 4000000000XXXXXX 06-24-25 12:00 AM",
+        fingerprint: "",
+        meta: TxnMeta {
+            merchant: Some(
+                "ANTHROPIC* CLAUDE SUB",
+            ),
+            merchant_city: Some(
+                "SAN FRANC",
+            ),
+            merchant_country: None,
+            source_category: None,
+            source_type: Some(
+                "POS",
+            ),
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-24",
+        amount_minor: -7500,
+        currency: USD,
+        description_raw: "ZELLE JORDAN B SAMPLE CIBC 00000 1 EXAMPLE ST",
+        fingerprint: "",
+        meta: TxnMeta {
+            merchant: Some(
+                "JORDAN B SAMPLE",
+            ),
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: Some(
+                "ZELLE",
+            ),
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-23",
+        amount_minor: -20000,
+        currency: USD,
+        description_raw: "TRANSFER TO SAM TEST ACCOUNT # XXXXXXXXXXX0000 AT EXT BANK ABA # 0000XXXXX",
+        fingerprint: "",
+        meta: TxnMeta {
+            merchant: Some(
+                "TRANSFER TO SAM TEST ACCOUNT # XXXXXXXXXXX0000 AT EXT BANK ABA # 0000XXXXX",
+            ),
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: Some(
+                "TRANSFER",
+            ),
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-20",
+        amount_minor: -600,
+        currency: USD,
+        description_raw: "POS PURCHASE TERMINAL 0001 CIRCLEK#0000001 01 1 MAIN DENVER CO 4000000000XXXXXX 06-20-25 12:01 AM",
+        fingerprint: "",
+        meta: TxnMeta {
+            merchant: Some(
+                "CIRCLEK#0000001 01 1 MAIN",
+            ),
+            merchant_city: Some(
+                "DENVER",
+            ),
+            merchant_country: None,
+            source_category: None,
+            source_type: Some(
+                "POS",
+            ),
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-19",
+        amount_minor: -900,
+        currency: USD,
+        description_raw: "MERCHANT PURCHASE TERMINAL 00000002 MCDONALD'S F00001 DENVER CO 4000000000XXXXXX 06-18-25 12:00 AM",
+        fingerprint: "",
+        meta: TxnMeta {
+            merchant: Some(
+                "MCDONALD'S F00001",
+            ),
+            merchant_city: Some(
+                "DENVER",
+            ),
+            merchant_country: None,
+            source_category: None,
+            source_type: Some(
+                "POS",
+            ),
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-18",
+        amount_minor: -1800,
+        currency: USD,
+        description_raw: "MERCHANT PURCHASE TERMINAL 00000003 TST*BLUE DOOR - SFO San Franc CA 4000000000XXXXXX 06-17-25 12:00 AM",
+        fingerprint: "",
+        meta: TxnMeta {
+            merchant: Some(
+                "TST*BLUE DOOR - SFO",
+            ),
+            merchant_city: Some(
+                "San Franc",
+            ),
+            merchant_country: None,
+            source_category: None,
+            source_type: Some(
+                "POS",
+            ),
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-17",
+        amount_minor: -1400,
+        currency: USD,
+        description_raw: "MERCHANT PURCHASE TERMINAL 00000003 SQ *RED BARN CAFE San Franc CA 4000000000XXXXXX 06-16-25 12:00 AM",
+        fingerprint: "",
+        meta: TxnMeta {
+            merchant: Some(
+                "SQ *RED BARN CAFE",
+            ),
+            merchant_city: Some(
+                "San Franc",
+            ),
+            merchant_country: None,
+            source_category: None,
+            source_type: Some(
+                "POS",
+            ),
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-16",
+        amount_minor: -50000,
+        currency: USD,
+        description_raw: "TRANSFER TO CIBC CANADA ACCOUNT 000000XXXXXX CIBC REF NUM 100000000020",
+        fingerprint: "",
+        meta: TxnMeta {
+            merchant: Some(
+                "TRANSFER TO CIBC CANADA ACCOUNT 000000XXXXXX CIBC REF NUM 100000000020",
+            ),
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: Some(
+                "TRANSFER",
+            ),
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-13",
+        amount_minor: 100000,
+        currency: USD,
+        description_raw: "ACME TECH INC PAYROLL 250613",
+        fingerprint: "",
+        meta: TxnMeta {
+            merchant: Some(
+                "ACME TECH INC PAYROLL 250613",
+            ),
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: None,
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-06",
+        amount_minor: 10000,
+        currency: USD,
+        description_raw: "TRANSFER FROM CIBC CANADA ACCOUNT 000000XXXXXX CIBC REF NUM 100000000012",
+        fingerprint: "",
+        meta: TxnMeta {
+            merchant: Some(
+                "TRANSFER FROM CIBC CANADA ACCOUNT 000000XXXXXX CIBC REF NUM 100000000012",
+            ),
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: Some(
+                "TRANSFER",
+            ),
+            external_id: None,
+        },
+    },
+    NewTransaction {
+        posted_date: "2025-06-05",
+        amount_minor: 1,
+        currency: USD,
+        description_raw: "ACME TECH INC BVC 250605",
+        fingerprint: "",
+        meta: TxnMeta {
+            merchant: Some(
+                "ACME TECH INC BVC 250605",
+            ),
+            merchant_city: None,
+            merchant_country: None,
+            source_category: None,
+            source_type: None,
+            external_id: None,
+        },
+    },
+]
