@@ -87,11 +87,11 @@ impl Connector for CibcUsChecking {
         }
 
         // Use long_desc if populated, otherwise fall back to short_desc.
-        let description = if long_desc.is_empty() {
+        let description = strip_date_prefix(if long_desc.is_empty() {
             short_desc
         } else {
             long_desc
-        };
+        });
 
         let amount_minor = match parse_amount_opt(&amount_str, self.currency)? {
             Some(a) => a,
@@ -111,6 +111,26 @@ impl Connector for CibcUsChecking {
             fingerprint: String::new(), // filled by pipeline
             meta: us_meta(description),
         }))
+    }
+}
+
+/// Drop a leading `YYYY-MM-DD ` from a description. Recent rows carry it, the same row in a
+/// later export does not, so keeping it would break dedupe
+fn strip_date_prefix(desc: &str) -> &str {
+    let b = desc.as_bytes();
+    let is_date = b.len() > 11
+        && b[..10].iter().enumerate().all(|(i, c)| {
+            if i == 4 || i == 7 {
+                *c == b'-'
+            } else {
+                c.is_ascii_digit()
+            }
+        })
+        && b[10] == b' ';
+    if is_date {
+        &desc[11..]
+    } else {
+        desc
     }
 }
 
@@ -221,6 +241,17 @@ mod tests {
             .find(|t| t.description_raw.contains("ANTHROPIC"))
             .unwrap();
         assert!(purchase.amount_minor < 0, "purchases should be negative");
+    }
+
+    #[test]
+    fn date_prefix_stripped() {
+        assert_eq!(strip_date_prefix("2026-11-10 ZELLE A CIBC"), "ZELLE A CIBC");
+        assert_eq!(strip_date_prefix("ZELLE A CIBC"), "ZELLE A CIBC");
+        assert_eq!(strip_date_prefix("2026-11-10"), "2026-11-10");
+        assert_eq!(
+            strip_date_prefix("TERMINAL 12-01-26 12:00 AM"),
+            "TERMINAL 12-01-26 12:00 AM"
+        );
     }
 
     #[test]

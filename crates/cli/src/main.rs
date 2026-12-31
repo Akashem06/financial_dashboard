@@ -345,6 +345,11 @@ enum PlaidCmd {
     Sync,
     /// List all linked Plaid items
     List,
+    /// Revoke a linked item at Plaid and forget it, keeping its accounts and transactions
+    Unlink {
+        /// Plaid item id or institution name (see `fin plaid list`)
+        item: String,
+    },
 }
 
 fn valid_account_kind(s: &str) -> std::result::Result<String, String> {
@@ -1378,6 +1383,10 @@ fn cmd_plaid(db_path: &Path, action: PlaidCmd) -> Result<()> {
             println!("Inserted: {}", r.inserted);
             print_run_stats(&r.stats);
             run_alerts_after_sync(&conn);
+        }
+        PlaidCmd::Unlink { item } => {
+            let institution = importers::plaid::unlink(&conn, &client_id, &secret, &env, &item)?;
+            println!("Unlinked {institution}. Run `fin plaid link` to connect it again.");
         }
         PlaidCmd::List => {
             let mut stmt = conn.prepare(

@@ -19,6 +19,15 @@ struct Client {
     base: &'static str,
 }
 
+/// Days of history asked for on first link, Plaid's maximum. Fixed once an item exists
+const MAX_HISTORY_DAYS: u32 = 730;
+
+/// Full pagination passes tried before a sync gives up
+const SYNC_ATTEMPTS: u32 = 5;
+
+/// Plaid error code for data that changed between pages
+const MUTATION_ERROR: &str = "TRANSACTIONS_SYNC_MUTATION_DURING_PAGINATION";
+
 impl Client {
     fn new(client_id: &str, secret: &str, env: &str) -> Self {
         Self {
@@ -64,6 +73,7 @@ impl Client {
                 "user": { "client_user_id": "fin-user" },
                 "client_name": "fin",
                 "products": ["transactions"],
+                "transactions": { "days_requested": MAX_HISTORY_DAYS },
                 "country_codes": ["CA", "US"],
                 "language": "en"
             }),
@@ -103,6 +113,35 @@ impl Client {
             body["cursor"] = Value::String(c.to_owned());
         }
         self.post("/transactions/sync", body)
+    }
+
+    /// Fetch every page from `cursor` on, before any is applied. Restarts from `cursor` when
+    /// the data changes mid-pagination, as Plaid requires
+    fn sync_all(&self, access_token: &str, cursor: Option<&str>) -> Result<Vec<Value>> {
+        for attempt in 1..=SYNC_ATTEMPTS {
+            match self.sync_pages(access_token, cursor) {
+                Err(e) if attempt < SYNC_ATTEMPTS && e.to_string().contains(MUTATION_ERROR) => {
+                    std::thread::sleep(std::time::Duration::from_secs(2 * u64::from(attempt)));
+                }
+                r => return r,
+            }
+        }
+        bail!("Plaid data kept changing during sync, try again in a few minutes")
+    }
+
+    /// One pass over all pages, stopping at the first error
+    fn sync_pages(&self, access_token: &str, cursor: Option<&str>) -> Result<Vec<Value>> {
+        let mut pages = Vec::new();
+        let mut cursor = cursor.map(str::to_owned);
+        loop {
+            let resp = self.sync_page(access_token, cursor.as_deref())?;
+            let has_more = resp["has_more"].as_bool().unwrap_or(false);
+            cursor = resp["next_cursor"].as_str().map(str::to_owned);
+            pages.push(resp);
+            if !has_more {
+                return Ok(pages);
+            }
+        }
     }
 }
 
@@ -364,6 +403,38 @@ pub fn store_item(
     Ok(())
 }
 
+/// Revoke a linked item at Plaid and forget it locally. Its fin accounts and transactions are kept
+///
+/// `key` is the Plaid item id or the institution name. Returns the institution name
+pub fn unlink(
+    conn: &Connection,
+    client_id: &str,
+    secret: &str,
+    env: &str,
+    key: &str,
+) -> Result<String> {
+    let (row_id, item_id, stored, institution): (i64, String, String, String) = conn
+        .query_row(
+            "SELECT id, item_id, access_token, institution FROM plaid_items
+             WHERE item_id = ?1 OR institution = ?1 COLLATE NOCASE",
+            [key],
+            |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)),
+        )
+        .map_err(|_| anyhow!("no linked Plaid item matches '{key}'"))?;
+
+    let token = access_token(conn, &item_id, stored)?;
+    Client::new(client_id, secret, env)
+        .post("/item/remove", serde_json::json!({ "access_token": token }))?;
+
+    conn.execute(
+        "DELETE FROM plaid_account_map WHERE plaid_item_id = ?1",
+        [row_id],
+    )?;
+    conn.execute("DELETE FROM plaid_items WHERE id = ?1", [row_id])?;
+    secrets::remove(&token_key(&item_id))?;
+    Ok(institution)
+}
+
 /// Credential store name of an item's access token
 fn token_key(item_id: &str) -> String {
     format!("plaid:{item_id}")
@@ -461,11 +532,22 @@ pub fn run_sync(conn: &Connection, client_id: &str, secret: &str, env: &str) -> 
     let mut total_inserted = 0usize;
 
     for item in &items {
-        let mut cursor = item.cursor.clone();
         let token = access_token(conn, &item.item_id, item.stored_token.clone())?;
 
-        loop {
-            let resp = client.sync_page(&token, cursor.as_deref())?;
+        let pages = client.sync_all(&token, item.cursor.as_deref())?;
+        let status = pages
+            .last()
+            .and_then(|p| p["transactions_update_status"].as_str())
+            .unwrap_or("TRANSACTIONS_UPDATE_STATUS_UNKNOWN")
+            .to_owned();
+
+        /* Sync pages only list accounts that have transactions on that page, so balances come from here */
+        let accounts = client.get_accounts(&token)?["accounts"]
+            .as_array()
+            .cloned()
+            .unwrap_or_default();
+
+        for resp in pages {
             let next_cursor = resp["next_cursor"].as_str().unwrap_or("").to_owned();
             let has_more = resp["has_more"].as_bool().unwrap_or(false);
 
@@ -483,7 +565,6 @@ pub fn run_sync(conn: &Connection, client_id: &str, secret: &str, env: &str) -> 
             }
 
             /* On the last page, make sure every account gets a batch so its balance is stored */
-            let accounts = resp["accounts"].as_array().cloned().unwrap_or_default();
             if !has_more {
                 for a in &accounts {
                     if let Some(aid) = a["account_id"].as_str() {
@@ -536,15 +617,10 @@ pub fn run_sync(conn: &Connection, client_id: &str, secret: &str, env: &str) -> 
                     "UPDATE plaid_items SET cursor = ?1, last_synced = datetime('now') WHERE id = ?2",
                     rusqlite::params![next_cursor, item.id],
                 )?;
-                cursor = Some(next_cursor);
-            }
-
-            if !has_more {
-                break;
             }
         }
 
-        eprintln!("  synced: {}", item.institution);
+        eprintln!("  synced: {} ({status})", item.institution);
     }
 
     Ok(SyncResult {
@@ -619,7 +695,7 @@ function initHandler() {{
 }}
 function plaidFailed() {{
   document.getElementById('err').textContent =
-    'Could not load Plaid SDK — check internet connection.';
+    'Could not load Plaid SDK, check internet connection.';
 }}
 function openLink() {{
   if (!handler) return;
@@ -627,7 +703,7 @@ function openLink() {{
   handler.open();
 }}
 </script>
-<script src="https://cdn.plaid.com/link/v2/stable/link.js"
+<script src="https://cdn.plaid.com/link/v2/stable/link-initialize.js"
   onload="initHandler()" onerror="plaidFailed()"></script>
 </body>
 </html>"#

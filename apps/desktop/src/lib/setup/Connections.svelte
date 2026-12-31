@@ -45,7 +45,7 @@
     if (w.Plaid) return Promise.resolve(w.Plaid);
     return new Promise((resolve, reject) => {
       const s = document.createElement('script');
-      s.src = 'https://cdn.plaid.com/link/v2/stable/link.js';
+      s.src = 'https://cdn.plaid.com/link/v2/stable/link-initialize.js';
       s.onload = () => (w.Plaid ? resolve(w.Plaid) : reject('Plaid did not load'));
       s.onerror = () => reject('Could not load Plaid, check your internet connection');
       document.head.appendChild(s);
