@@ -425,6 +425,7 @@
                   <tbody>
                   <tr><td>Federal ({fmtRate(selectedPlan.federal_tax_bps)})</td>  <td class="amt neg">−{fmt(summary.federal_tax_minor, selectedPlan.currency)}</td></tr>
                   <tr><td>State ({fmtRate(selectedPlan.state_tax_bps)})</td>       <td class="amt neg">−{fmt(summary.state_tax_minor, selectedPlan.currency)}</td></tr>
+                  {#if !selectedPlan.fica_exempt}<tr><td>FICA (7.65%)</td>                 <td class="amt neg">−{fmt(summary.fica_tax_minor, selectedPlan.currency)}</td></tr>{/if}
                   <tr><td>401k ({fmtRate(selectedPlan.k401_bps)})</td>            <td class="amt neg">−{fmt(summary.k401_deduction_minor, selectedPlan.currency)}</td></tr>
                   <tr class="highlight-row"><td>Net Take-Home</td>                 <td class="amt pos">{fmt(summary.net_takehome_minor, selectedPlan.currency)}</td></tr>
                   </tbody>

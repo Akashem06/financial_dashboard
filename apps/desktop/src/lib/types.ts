@@ -140,6 +140,7 @@ export interface PlanSummary {
   total_gross_minor: number;
   federal_tax_minor: number;
   state_tax_minor: number;
+  fica_tax_minor: number;
   k401_deduction_minor: number;
   total_deducted_minor: number;
   net_takehome_minor: number;

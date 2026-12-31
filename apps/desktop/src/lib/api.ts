@@ -116,7 +116,7 @@ function zeroPlanSummary(): PlanSummary {
     currency: 'CAD',
     base_pay_minor: 0, ot_pay_minor: 0, housing_stipend_minor: 0,
     gross_excl_stipend_minor: 0, taxable_stipend_minor: 0, total_gross_minor: 0,
-    federal_tax_minor: 0, state_tax_minor: 0, k401_deduction_minor: 0,
+    federal_tax_minor: 0, state_tax_minor: 0, fica_tax_minor: 0, k401_deduction_minor: 0,
     total_deducted_minor: 0, net_takehome_minor: 0, total_expenses_minor: 0,
     net_savings_minor: 0, savings_per_week_minor: 0, savings_per_month_minor: 0,
     tuition_and_fees_minor: 0,

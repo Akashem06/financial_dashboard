@@ -63,6 +63,8 @@ pub struct PlanSummary {
     // ── Tax breakdown ─────────────────────────────────────────────────────
     pub federal_tax_minor: i64,
     pub state_tax_minor: i64,
+    /// Social Security + Medicare, zero when `fica_exempt`
+    pub fica_tax_minor: i64,
     pub k401_deduction_minor: i64,
     pub total_deducted_minor: i64,
     // ── Outcome ───────────────────────────────────────────────────────────
@@ -320,6 +322,9 @@ pub fn all_plan_rows(conn: &Connection) -> Result<Vec<PlanWithSummary>> {
         .collect()
 }
 
+/// FICA on wages, 6.2% Social Security + 1.45% Medicare. Interns stay far below the SS wage base
+const FICA_BPS: i64 = 765;
+
 /// Pure function — no DB access.  All amounts in `plan.currency` minor units (cents).
 pub fn calculate_summary(plan: &IncomePlan, expenses: &[PlanExpense]) -> PlanSummary {
     let weeks = derived_weeks(plan);
@@ -334,13 +339,14 @@ pub fn calculate_summary(plan: &IncomePlan, expenses: &[PlanExpense]) -> PlanSum
         total_gross,
         federal_tax,
         state_tax,
+        fica_tax,
         k401,
         net_takehome,
         tuition_and_fees,
     ) = if plan.plan_type == "school" {
         let taf = (plan.tuition_minor + plan.fees_minor) as f64;
         (
-            0f64, 0f64, 0f64, 0f64, 0f64, 0f64, 0f64, 0f64, 0f64, 0f64, taf,
+            0f64, 0f64, 0f64, 0f64, 0f64, 0f64, 0f64, 0f64, 0f64, 0f64, 0f64, taf,
         )
     } else {
         // base_pay: rate_minor (cents/hr) × hours/wk × weeks = cents
@@ -356,10 +362,15 @@ pub fn calculate_summary(plan: &IncomePlan, expenses: &[PlanExpense]) -> PlanSum
         let total = gross + tax_stip;
         let fed = total * plan.federal_tax_bps as f64 / 10_000.0;
         let state = total * plan.state_tax_bps as f64 / 10_000.0;
+        let fica = if plan.fica_exempt {
+            0.0
+        } else {
+            total * FICA_BPS as f64 / 10_000.0
+        };
         let k4 = gross * plan.k401_bps as f64 / 10_000.0;
-        let net = gross + stip - fed - state - k4;
+        let net = gross + stip - fed - state - fica - k4;
         (
-            base, ot, stip, tax_stip, gross, total, fed, state, k4, net, 0f64,
+            base, ot, stip, tax_stip, gross, total, fed, state, fica, k4, net, 0f64,
         )
     };
 
@@ -384,8 +395,9 @@ pub fn calculate_summary(plan: &IncomePlan, expenses: &[PlanExpense]) -> PlanSum
         total_gross_minor: r(total_gross),
         federal_tax_minor: r(federal_tax),
         state_tax_minor: r(state_tax),
+        fica_tax_minor: r(fica_tax),
         k401_deduction_minor: r(k401),
-        total_deducted_minor: r(federal_tax + state_tax + k401),
+        total_deducted_minor: r(federal_tax + state_tax + fica_tax + k401),
         net_takehome_minor: r(net_takehome),
         total_expenses_minor: r(total_expenses),
         net_savings_minor: r(net_savings),
@@ -553,6 +565,21 @@ mod tests {
         assert_eq!(s.total_expenses_minor, 800_000);
         // Net savings = 24663.20 - 8000 = 16663.20 → 1666320
         assert_eq!(s.net_savings_minor, 1_666_320);
+        assert_eq!(s.fica_tax_minor, 0);
+    }
+
+    #[test]
+    fn fica_deducted_when_not_exempt() {
+        let plan = IncomePlan {
+            fica_exempt: false,
+            ..intern1()
+        };
+        let s = calculate_summary(&plan, &intern1_expenses());
+        // FICA 7.65% of 31920 = 2441.88
+        assert_eq!(s.fica_tax_minor, 244_188);
+        // Net = 24663.20 - 2441.88 = 22221.32
+        assert_eq!(s.net_takehome_minor, 2_222_132);
+        assert_eq!(s.total_deducted_minor, 702_240 + 223_440 + 244_188);
     }
 
     #[test]
